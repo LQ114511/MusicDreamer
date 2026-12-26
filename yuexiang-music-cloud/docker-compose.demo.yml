@@ -1,0 +1,10 @@
+services:
+  nacos:
+    image: nacos/nacos-server:v2.4.2
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "false"
+    ports: ["8848:8848"]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]

@@ -1,0 +1,11 @@
+$ErrorActionPreference='Stop'
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+Write-Host '悦享音乐本机演示启动提示'
+Write-Host '1. 启动 MySQL、Redis 6379 和 Nacos 2.4.2 8848。'
+Write-Host '2. 设置数据库密码：$env:MUSIC_DB_PASSWORD = "你的密码"'
+Write-Host '3. 四个后端服务开启 $env:NACOS_ENABLED = "true"，并设置 $env:SPRING_CLOUD_NACOS_DISCOVERY_IP = "127.0.0.1"。'
+Write-Host '后端端口：Gateway 8080，Auth 8081，Music 8083，Admin 8084。'
+Write-Host '播放端：cd playback-vite; npm run dev（http://localhost:5173）'
+Write-Host '管理端：cd admin-vue-cli; npm run serve（http://localhost:8085）'
+Write-Host '已构建 JAR 位于各模块 target 目录，可使用 java -jar 启动。'
+Write-Host '演示账号：admin、singer、listener，密码均为 123456。'

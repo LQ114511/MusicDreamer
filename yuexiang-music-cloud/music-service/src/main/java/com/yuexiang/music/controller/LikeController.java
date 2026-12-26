@@ -1,0 +1,6 @@
+package com.yuexiang.music.controller;
+import jakarta.servlet.http.*; import org.springframework.jdbc.core.JdbcTemplate; import org.springframework.web.bind.annotation.*; import org.springframework.web.server.ResponseStatusException; import java.util.*;
+@RestController @RequestMapping("/api/likes") public class LikeController {private final JdbcTemplate db;public LikeController(JdbcTemplate db){this.db=db;}private int uid(HttpSession s){if(s.getAttribute("uid")==null)throw new ResponseStatusException(org.springframework.http.HttpStatus.UNAUTHORIZED,"请登录");return (int)s.getAttribute("uid");}
+ @GetMapping public List<Map<String,Object>> list(HttpSession s){return db.queryForList("select s.id,s.name,s.file_key,s.activation from likes l join songs s on s.id=l.song_id where l.user_id=? order by l.created_at desc",uid(s));}
+ @PostMapping("/{id}") public Map<String,Object> add(@PathVariable int id,HttpSession s){db.update("insert ignore into likes(user_id,song_id) values(?,?)",uid(s),id);return Map.of("message","已收藏");}
+ @DeleteMapping("/{id}") public Map<String,Object> remove(@PathVariable int id,HttpSession s){db.update("delete from likes where user_id=? and song_id=?",uid(s),id);return Map.of("message","已取消收藏");}}
